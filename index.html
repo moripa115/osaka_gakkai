@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大阪たび 2025 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-light: #EEEDFE;
+    --purple-mid: #7F77DD;
+    --purple-dark: #3C3489;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --teal-dark: #085041;
+    --amber-light: #FAEEDA;
+    --amber-mid: #EF9F27;
+    --amber-dark: #633806;
+    --coral-light: #FAECE7;
+    --coral-mid: #D85A30;
+    --coral-dark: #712B13;
+    --gray-light: #F1EFE8;
+    --bg: #FBF9F6;
+    --text: #2C2C2A;
+    --text-muted: #888780;
+    --card-bg: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background decoration */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #EEEDFE 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #E1F5EE 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    border: 1px solid #CECBF6;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .hero-title {
+    font-size: clamp(36px, 8vw, 64px);
+    font-weight: 700;
+    color: var(--purple-dark);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero-title span {
+    color: var(--teal-mid);
+  }
+  .hero-sub {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    letter-spacing: 0.08em;
+  }
+  .hero-emojis {
+    font-size: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* ---- DAY SECTION ---- */
+  .day-section {
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .day-section:nth-child(2) { animation-delay: 0.1s; }
+  .day-section:nth-child(3) { animation-delay: 0.2s; }
+  .day-section:nth-child(4) { animation-delay: 0.3s; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .day-header::after {
+    content: attr(data-day);
+    position: absolute;
+    right: 16px;
+    font-size: 52px;
+    font-weight: 700;
+    opacity: 0.07;
+    line-height: 1;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .day-header.purple { background: var(--purple-light); border: 1px solid #CECBF6; }
+  .day-header.teal   { background: var(--teal-light); border: 1px solid #9FE1CB; }
+  .day-header.amber  { background: var(--amber-light); border: 1px solid #FAC775; }
+
+  .day-icon { font-size: 28px; flex-shrink: 0; }
+  .day-date {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .purple .day-date { color: var(--purple-dark); }
+  .teal   .day-date { color: var(--teal-dark); }
+  .amber  .day-date { color: var(--amber-dark); }
+  .day-tagline { font-size: 13px; margin-top: 2px; }
+  .purple .day-tagline { color: var(--purple-mid); }
+  .teal   .day-tagline { color: var(--teal-mid); }
+  .amber  .day-tagline { color: var(--amber-mid); }
+
+  /* ---- TIMELINE ---- */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+    margin-left: 12px;
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 12px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-dot-wrap {
+    position: absolute;
+    left: -22px;
+    top: 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    flex-shrink: 0;
+  }
+  .dot-purple { background: var(--purple-mid); }
+  .dot-teal   { background: var(--teal-mid); }
+  .dot-amber  { background: var(--amber-mid); }
+  .dot-coral  { background: var(--coral-mid); }
+  .dot-gray   { background: #B4B2A9; }
+
+  .tl-card {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tl-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+  }
+  .tl-card.accent-purple { border-color: #AFA9EC; background: #F5F4FE; }
+  .tl-card.accent-teal   { border-color: #5DCAA5; background: #F0FAF6; }
+  .tl-card.accent-coral  { border-color: #F0997B; background: #FDF3EF; }
+  .tl-card.accent-amber  { border-color: #FAC775; background: #FEF7EC; }
+  .tl-card.break-card    { border-style: dashed; background: var(--gray-light); }
+  .tl-card.party-card    { border-color: var(--coral-mid); background: linear-gradient(135deg, #FAECE7, #FFF3EE); }
+
+  .tl-time {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    letter-spacing: 0.03em;
+  }
+  .tl-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .break-card .tl-title  { color: var(--text-muted); font-weight: 400; }
+  .tl-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-top: 6px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .badge-purple { background: #CECBF6; color: var(--purple-dark); }
+  .badge-teal   { background: #9FE1CB; color: var(--teal-dark); }
+  .badge-coral  { background: #F5C4B3; color: var(--coral-dark); }
+
+  /* ---- FREE TIME BOX ---- */
+  .freetime-box {
+    background: var(--amber-light);
+    border: 2px dashed var(--amber-mid);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 12px 0;
+    text-align: center;
+  }
+  .freetime-box .ft-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--amber-dark);
+    margin-bottom: 6px;
+  }
+  .freetime-box .ft-note {
+    font-size: 13px;
+    color: var(--amber-mid);
+  }
+  .ft-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .ft-opt {
+    background: white;
+    border: 1px solid #FAC775;
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--amber-dark);
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: 'Noto Serif JP', serif;
+  }
+  .footer-big {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- PARTY HIGHLIGHT ---- */
+  .party-card .tl-title {
+    color: var(--coral-dark);
+    font-size: 16px;
+  }
+  .party-card .tl-time {
+    color: var(--coral-mid);
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: #D3D1C7; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">✈️ 旅のしおり 2025</div>
+    <h1 class="hero-title">大阪<span>たび</span></h1>
+    <p class="hero-sub">5月15日（木）— 5月17日（土）</p>
+    <div class="hero-emojis">
+      <span>🌸</span><span>🦒</span><span>🚀</span><span>🍜</span>
+    </div>
+  </div>
+
+  <!-- 5/15 -->
+  <div class="day-section">
+    <div class="day-header purple" data-day="15">
+      <div class="day-icon">🌙</div>
+      <div>
+        <div class="day-date">5月15日（木）</div>
+        <div class="day-tagline">まずは現地へ！前泊の夜</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-purple"></div>
+        <div class="tl-card accent-purple">
+          <div class="tl-time">夕方〜夜</div>
+          <div class="tl-title">前泊組 到着 🛌</div>
+          <div class="tl-note">翌日に備えてゆっくり休もう。明日は長いよ！</div>
+          <span class="badge badge-purple">宿泊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5/16 -->
+  <div class="day-section">
+    <div class="day-header teal" data-day="16">
+      <div class="day-icon">🌸</div>
+      <div>
+        <div class="day-date">5月16日（金）</div>
+        <div class="day-tagline">学会・発表・そして打ち上げ🚀</div>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-teal"></div>
+        <div class="tl-card accent-teal">
+          <div class="tl-time">08:05</div>
+          <div class="tl-title">ゆうすけ　伊丹空港 到着 ✈️</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-teal"></div>
+        <div class="tl-card">
+          <div class="tl-time">09:30</div>
+          <div class="tl-title">ゆうすけ＆山下　アルバイト集合</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-teal"></div>
+        <div class="tl-card accent-teal">
+          <div class="tl-time">10:00 — 10:50</div>
+          <div class="tl-title">セッション 1</div>
+          <span class="badge badge-teal">講演</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-gray"></div>
+        <div class="tl-card break-card">
+          <div class="tl-time">10:50 — 11:00</div>
+          <div class="tl-title">休憩 ☕</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-teal"></div>
+        <div class="tl-card accent-teal">
+          <div class="tl-time">11:00 — 11:50</div>
+          <div class="tl-title">セッション 2</div>
+          <div class="tl-note">🌿 森、11:30頃 合流予定</div>
+          <span class="badge badge-teal">講演</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-gray"></div>
+        <div class="tl-card break-card">
+          <div class="tl-time">11:50 — 13:00</div>
+          <div class="tl-title">お昼休憩 🍱</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-purple"></div>
+        <div class="tl-card accent-purple">
+          <div class="tl-time">13:00 — 13:35</div>
+          <div class="tl-title">学生ポスターセッション　ショートプレゼン</div>
+          <span class="badge badge-purple">ポスター</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-purple"></div>
+        <div class="tl-card accent-purple">
+          <div class="tl-time">13:35 — 14:35</div>
+          <div class="tl-title">学生ポスターセッション　コアタイム 1</div>
+          <div class="tl-note">📌 いしべっちプレゼン！！</div>
+          <span class="badge badge-purple">ポスター</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-purple"></div>
+        <div class="tl-card accent-purple">
+          <div class="tl-time">14:35 — 15:35</div>
+          <div class="tl-title">学生ポスターセッション　コアタイム 2</div>
+          <span class="badge badge-purple">ポスター</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-gray"></div>
+        <div class="tl-card break-card">
+          <div class="tl-time">15:35 — 15:50</div>
+          <div class="tl-title">休憩 ☕</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-teal"></div>
+        <div class="tl-card accent-teal">
+          <div class="tl-time">15:50 — 17:05</div>
+          <div class="tl-title">セッション 3</div>
+          <div class="tl-note">💡 第2会場にいたほうがいいかも？<br>📍 16:50〜「3Dを軸とした歴史的事象のマルチモーダル表現：慶應義塾の三田キャンパス（1950年代）を事例として」</div>
+          <span class="badge badge-teal">講演</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-gray"></div>
+        <div class="tl-card">
+          <div class="tl-time">17:05 — 17:15</div>
+          <div class="tl-title">クロージング</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-coral"></div>
+        <div class="tl-card party-card">
+          <div class="tl-time">18:00 〜</div>
+          <div class="tl-title">🚀 打ち上げ !!!!</div>
+          <div class="tl-note" style="color: var(--coral-dark);">お疲れさまでした〜！飲もう飲もう！</div>
+          <span class="badge badge-coral">🎉 パーティー</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5/17 -->
+  <div class="day-section">
+    <div class="day-header amber" data-day="17">
+      <div class="day-icon">☀️</div>
+      <div>
+        <div class="day-date">5月17日（土）</div>
+        <div class="day-tagline">遊んで帰ろう！最終日</div>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-amber"></div>
+        <div class="tl-card accent-amber">
+          <div class="tl-time">10:00</div>
+          <div class="tl-title">チェックアウト 🧳</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="freetime-box">
+      <div class="ft-title">🎡 大阪フリータイム！何する？</div>
+      <div class="ft-note">みんなで決めよう！候補はこのあたり？</div>
+      <div class="ft-options">
+        <span class="ft-opt">🐙 道頓堀</span>
+        <span class="ft-opt">🎢 USJ</span>
+        <span class="ft-opt">🍜 なんば食い倒れ</span>
+        <span class="ft-opt">🏯 大阪城</span>
+        <span class="ft-opt">🛍️ アメ村</span>
+      </div>
+    </div>
+
+    <div class="timeline" style="margin-top: 12px;">
+      <div class="tl-item">
+        <div class="tl-dot-wrap dot-amber"></div>
+        <div class="tl-card accent-amber">
+          <div class="tl-time">19:30</div>
+          <div class="tl-title">新大阪 発 → 東京 着 🚄</div>
+          <div class="tl-note">またいつもの日常へ… お疲れさまでした！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-big">🌸</div>
+    たのしい旅になりますように<br>
+    <span style="font-size:11px;">Osaka Trip 2025</span>
+  </div>
+
+</div>
+</body>
+</html>
